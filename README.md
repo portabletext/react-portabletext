@@ -157,7 +157,7 @@ The component also receives a `children` prop that should (usually) be returned 
 
 ```tsx
 // `components` object you'll pass to PortableText w/ optional TS definition
-import {PortableTextComponents} from '@portabletext/react'
+import type {PortableTextComponents} from '@portabletext/react'
 
 const components = {
   marks: {
@@ -166,9 +166,12 @@ const components = {
 
     // Ex. 2: rendering a custom `link` annotation
     link: ({value, children}) => {
-      const target = (value?.href || '').startsWith('http') ? '_blank' : undefined
+      const href = value?.href
+      if (typeof href !== 'string' || !href) return <>{children}</>
+
+      const target = /^https?:\/\//i.test(href) ? '_blank' : undefined
       return (
-        <a href={value?.href} target={target} rel={target === '_blank' && 'noindex nofollow'}>
+        <a href={href} target={target} rel={target === '_blank' ? 'noopener noreferrer' : undefined}>
           {children}
         </a>
       )
