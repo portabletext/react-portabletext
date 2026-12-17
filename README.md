@@ -171,7 +171,11 @@ const components = {
 
       const target = /^https?:\/\//i.test(href) ? '_blank' : undefined
       return (
-        <a href={href} target={target} rel={target === '_blank' ? 'noopener noreferrer' : undefined}>
+        <a
+          href={href}
+          target={target}
+          rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+        >
           {children}
         </a>
       )
