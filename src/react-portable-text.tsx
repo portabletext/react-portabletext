@@ -54,10 +54,10 @@ export function PortableText<B extends TypedObject = PortableTextBlock>({
   return <>{renderBlocks(nested)}</>
 }
 
-// The compiled (`default` condition) build gets React Compiler auto-memoization, and the
-// uncompiled `react-server` build renders exactly once. Named like a hook so the compiler gives it
-// its own memo scope, which keeps the renderer, and the blocks it rendered last time, across
-// changes to `value`. It calls no hooks, so server rendering stays hook-free.
+// The `default` build gets React Compiler auto-memoization. The `react-server` build renders exactly
+// once, so it uses the compiler's SSR output, which has no memoization. Named like a hook so the
+// compiler gives it its own memo scope, which keeps the renderer, and the blocks it rendered last
+// time, across changes to `value`. It calls no hooks, so server rendering stays hook-free.
 function useBlocksRenderer(
   componentOverrides: PortableTextComponents | undefined,
   handleMissingComponent: MissingComponentHandler,
