@@ -2358,8 +2358,8 @@ packages:
       '@portabletext/editor': ^8.3.0
       react: ^19.2
 
-  '@portabletext/react@8.0.2':
-    resolution: {integrity: sha512-D825eu342QAQ379bzUXcSR1XGfwRtORsVZaAA86JCKLlShKjELUedzyd0r2B+FBsD4iJsJELKLwTQFglGdL+tw==}
+  '@portabletext/react@8.0.3':
+    resolution: {integrity: sha512-jbY0YJP32by9iDCCNBMkby4Kitr8NlMpltpGUZDHZyFGJBReGTr7Uthi9nufjKH/G/aXl2j0aa8yF9xxHODkig==}
     engines: {node: '>=22.12'}
     peerDependencies:
       react: ^19
@@ -2720,6 +2720,11 @@ packages:
     resolution: {integrity: sha512-gCnltbeB8BmXVLSr/6XHAA3tQmhJDMKXufOVRXYxAhIEv+5n9CtnxupjY5IzmdI+7v+G67TZV/8zCQhvaFlVww==}
     engines: {node: '>=20.19 <22 || >=22.12'}
 
+  '@sanity/comlink@4.1.0':
+    resolution: {integrity: sha512-kSP8P6TVGG2gzmYgm3y5c9k/et/B1+/5ogMJ5SEq5Ke+sScXikF4It2bAdNJIfMUZf/84OiyA8iw/or1644Z3A==}
+    engines: {node: '>=20.19 <22 || >=22.12'}
+    deprecated: Messages are not delivered when several nodes in a window share a name (Visual Editing and loaders), or when the compatibility actors of @sanity/presentation-comlink are used. Upgrade to 4.1.2 or later.
+
   '@sanity/descriptors@1.3.0':
     resolution: {integrity: sha512-S2KYYGRUVZy+FDjPp3meoyczbCjobSQvZcgNayo3oYlYS9Qz0E+6RezGxi/KOb6iF52Oir3LEXp9SVfIgEwNjg==}
     engines: {node: '>=18.0.0'}
@@ -2800,8 +2805,8 @@ packages:
     resolution: {integrity: sha512-HJMb8qtwrTNvwppqFkKstOBKyigXByndm4HomaPawm3uNOxvFjyIYWezbCwZT5qpzFJbiWmb505UhIXFmUaFRw==}
     engines: {node: '>=22.21'}
 
-  '@sanity/presentation-comlink@2.2.3':
-    resolution: {integrity: sha512-XRsLYFNq6DhMm+Ddt+lWzV4nuARmteYAYHrrbKFzpOpt9hCBsLjWbvTELxohEzhIFNoxbVBaRcY6GDB1/ANRFw==}
+  '@sanity/presentation-comlink@2.2.4':
+    resolution: {integrity: sha512-xznpz5kCEZXIzWfXg03HtP2L9/QMmHkq7gIT8i8cjZyCvU9P9qkjE4uGuvEOpkJNDFZNYOWW3GI2Wik1rdvTSQ==}
     engines: {node: '>=20.19 <22 || >=22.12'}
 
   '@sanity/preview-url-secret@4.1.5':
@@ -7902,7 +7907,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@portabletext/react@8.0.2(react@19.3.1)':
+  '@portabletext/react@8.0.3(react@19.3.1)':
     dependencies:
       '@portabletext/toolkit': 6.1.1
       '@portabletext/types': 4.0.3
@@ -8391,6 +8396,12 @@ snapshots:
       uuid: 14.0.3
       xstate: 5.33.5
 
+  '@sanity/comlink@4.1.0':
+    dependencies:
+      rxjs: 7.8.2
+      uuid: 14.0.3
+      xstate: 5.33.5
+
   '@sanity/descriptors@1.3.0':
     dependencies:
       sha256-uint8array: 0.10.7
@@ -8507,10 +8518,10 @@ snapshots:
       - '@types/react'
       - vitest
 
-  '@sanity/presentation-comlink@2.2.3(@sanity/types@7.1.0(@types/react@19.3.4)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))))':
+  '@sanity/presentation-comlink@2.2.4(@sanity/types@7.1.0(@types/react@19.3.4)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))))':
     dependencies:
       '@sanity/client': 7.28.0
-      '@sanity/comlink': 4.0.3
+      '@sanity/comlink': 4.1.0
       '@sanity/visual-editing-types': 2.1.1(@sanity/client@7.28.0)(@sanity/types@7.1.0(@types/react@19.3.4)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))))
       xstate: 5.33.5
     transitivePeerDependencies:
@@ -10863,7 +10874,7 @@ snapshots:
       '@portabletext/plugin-paste-link': 5.0.31(@portabletext/editor@8.3.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@portabletext/plugin-table': 2.0.31(@portabletext/editor@8.3.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@portabletext/plugin-typography': 9.0.32(@portabletext/editor@8.3.0(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)
-      '@portabletext/react': 8.0.2(react@19.3.1)
+      '@portabletext/react': 8.0.3(react@19.3.1)
       '@portabletext/sanity-bridge': 5.0.4(@types/react@19.3.4)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
       '@portabletext/to-html': 6.0.0
       '@portabletext/toolkit': 6.1.1
@@ -10889,7 +10900,7 @@ snapshots:
       '@sanity/migrate': 8.0.6(@types/react@19.3.4)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(xstate@5.33.5)
       '@sanity/mutate': 0.18.4(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(xstate@5.33.5)
       '@sanity/mutator': 7.1.0(@types/react@19.3.4)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
-      '@sanity/presentation-comlink': 2.2.3(@sanity/types@7.1.0(@types/react@19.3.4)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))))
+      '@sanity/presentation-comlink': 2.2.4(@sanity/types@7.1.0(@types/react@19.3.4)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))))
       '@sanity/preview-url-secret': 4.1.5(@sanity/client@8.18.0(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))))
       '@sanity/prism-groq': 1.1.2
       '@sanity/schema': 7.1.0(@types/react@19.3.4)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
