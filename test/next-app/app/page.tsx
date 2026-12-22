@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 /**
  * A pure React Server Component (no `'use client'` anywhere in its module graph):
  * `@portabletext/react` must resolve through the `react-server` export condition to the
- * uncompiled build, since React Compiler output cannot load in the react-server environment.
+ * React Compiler SSR build, since its client output cannot load in the react-server environment.
  */
 export default function ServerPage() {
   return (

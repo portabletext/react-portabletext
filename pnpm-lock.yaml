@@ -208,8 +208,8 @@ importers:
         specifier: ^2.2.1
         version: 2.2.1
       '@sanity/tsdown-config':
-        specifier: ^0.35.6
-        version: 0.35.6(@babel/core@7.29.21(supports-color@8.1.1))(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21(supports-color@8.1.1))(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@26.6.12)(oxc-transform-react@0.164.0)(tsdown@0.23.11(publint@0.3.25)(typescript@7.1.2))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.36.0
+        version: 0.36.0(@babel/core@7.29.21(supports-color@8.1.1))(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21(supports-color@8.1.1))(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@26.6.12)(oxc-transform-react@0.164.0)(tsdown@0.23.11(publint@0.3.25)(typescript@7.1.2))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@sanity/ui':
         specifier: ^4.4.16
         version: 4.4.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
@@ -2860,8 +2860,8 @@ packages:
   '@sanity/tsconfig@2.2.1':
     resolution: {integrity: sha512-1HbvN+W2bWixgXQnvJ9rev5vJaSbN62d+r0Y2pN6XsK6/MP9JfVyF90elBuIrDENTGgVmxB403+gZow45wq+Pg==}
 
-  '@sanity/tsdown-config@0.35.6':
-    resolution: {integrity: sha512-z6VkG8aJctDQQ4WdZExkfzodcc2/uE/8Wl9wtnVcjYVmAaQR10lXmajlt49CBDSv/0qGn5HgZOYPUPW3nIxo6g==}
+  '@sanity/tsdown-config@0.36.0':
+    resolution: {integrity: sha512-oDbGciTbdcb96D6pTZGmLEAF7tkJvmlxCU2DmgD30ykQagh7gUwbHwuXIaoq5atvYCQuugUNvisermeAqzA6Ng==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
       '@babel/core': '*'
@@ -8676,7 +8676,7 @@ snapshots:
 
   '@sanity/tsconfig@2.2.1': {}
 
-  '@sanity/tsdown-config@0.35.6(@babel/core@7.29.21(supports-color@8.1.1))(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21(supports-color@8.1.1))(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@26.6.12)(oxc-transform-react@0.164.0)(tsdown@0.23.11(publint@0.3.25)(typescript@7.1.2))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@sanity/tsdown-config@0.36.0(@babel/core@7.29.21(supports-color@8.1.1))(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21(supports-color@8.1.1))(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@26.6.12)(oxc-transform-react@0.164.0)(tsdown@0.23.11(publint@0.3.25)(typescript@7.1.2))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@microsoft/api-extractor': 7.61.2(@types/node@26.6.12)
       '@microsoft/tsdoc-config': 0.18.3

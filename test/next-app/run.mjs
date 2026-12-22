@@ -7,7 +7,7 @@
  * production build with two routes:
  *
  * - `/` is a pure React Server Component page: it must resolve `@portabletext/react` through
- *   the `react-server` export condition to the uncompiled build. If the compiled build leaks
+ *   the `react-server` export condition to the SSR build. If the client build leaks
  *   into the react-server environment it throws the `Cannot read properties of undefined
  *   (reading 'H')` TypeError from https://github.com/facebook/react/issues/31702 and the
  *   route responds 500.
@@ -59,7 +59,7 @@ function assert(condition, message) {
 }
 
 /** The packed artifacts must have the shape consumers install: the `react-server` condition
- * resolving the uncompiled build ahead of the compiled `default`. */
+ * resolving the SSR build ahead of the client `default`. */
 async function checkInstalledArtifacts() {
   const installedDir = path.join(appDir, 'node_modules', '@portabletext', 'react')
   const manifest = JSON.parse(await readFile(path.join(installedDir, 'package.json'), 'utf8'))
@@ -68,12 +68,9 @@ async function checkInstalledArtifacts() {
   const conditions = Object.keys(rootExport)
   assert(
     rootExport['react-server'] === './dist/index.react-server.js',
-    'exports["."]["react-server"] resolves the uncompiled build',
+    'exports["."]["react-server"] resolves the SSR build',
   )
-  assert(
-    rootExport.default === './dist/index.js',
-    'exports["."].default resolves the compiled build',
-  )
+  assert(rootExport.default === './dist/index.js', 'exports["."].default resolves the client build')
   assert(
     conditions.indexOf('react-server') < conditions.indexOf('default'),
     'the react-server condition matches ahead of default',

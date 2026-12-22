@@ -63,3 +63,4 @@ minimumReleaseAgeExclude:
   - oxc-transform-react@0.164.0
   - oxfmt@0.84.0
   - oxlint@1.99.0
+  - '@sanity/tsdown-config@0.36.0'
