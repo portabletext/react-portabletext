@@ -1,5 +1,11 @@
 # @portabletext/react
 
+## 8.0.3
+
+### Patch Changes
+
+- [#376](https://github.com/portabletext/react-portabletext/pull/376) [`3ba5c28`](https://github.com/portabletext/react-portabletext/commit/3ba5c286a0055a62ac1c0ab2f60d64bbfaf4a422) Thanks [@stipsan](https://github.com/stipsan)! - The `react-server` build is now compiled with React Compiler's SSR output mode. Server Components render the same HTML as before, and the build for client components and SSR is unchanged.
+
 ## 8.0.2
 
 ### Patch Changes
