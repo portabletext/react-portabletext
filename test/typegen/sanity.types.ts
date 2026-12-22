@@ -183,6 +183,44 @@ export type Slug = {
   source?: string;
 };
 
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType?: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
+};
+
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -290,6 +328,8 @@ export type AllSanitySchemaTypes =
   | SanityImageHotspot
   | Author
   | Slug
+  | SanityReleaseMetadata
+  | SystemRelease
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -542,12 +582,15 @@ export type MockQueryResult = Array<
 >;
 
 // Query TypeMap
-import "@sanity/client";
-declare module "@sanity/client" {
+declare global {
   interface SanityQueries {
     '*[_type == "post" && slug.current == $slug][0]{title,author->{name,avatar},content}': PostQueryResult;
     '*[_type == "author" && _id == $id][0]{name,avatar,bio}': AuthorQueryResult;
     '*[_type == "category" && _id == $id][0]{title,description[]{\n    ...,\n    _type == "featuredPost" => {\n      ...,\n      post->{title,author->{name,"avatar":avatar.asset->url},"slug":slug.current}\n    }\n  }}': CategoryQueryResult;
     '*[_type in ["author", "category", "post"]]{\n      _type == "author" => {bio},\n      _type == "category" => {\n        description[]{\n          ...,\n          _type == "featuredPost" => {\n            ...,\n            post->{title,author->{name,"avatar":avatar.asset->url},"slug":slug.current}\n          }\n        }\n      },\n      _type == "post" => {content},\n    }': MockQueryResult;
   }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
 }
